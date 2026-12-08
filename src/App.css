@@ -882,3 +882,245 @@ tbody tr:hover {
     display: none;
   }
 }
+
+
+/* ========================================
+   INTERVIEW MANAGEMENT
+======================================== */
+
+.interviews-section {
+  margin-bottom: 24px;
+  border: 1px solid #292a30;
+  border-radius: 8px;
+  background: #16171c;
+  overflow: hidden;
+}
+
+.interview-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.interview-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 14px 20px;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid #292a30;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+}
+
+.interview-row:hover {
+  background: #202127;
+}
+
+.interview-date {
+  width: 43px;
+  height: 45px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #242833;
+  border: 1px solid #343b49;
+  border-radius: 6px;
+}
+
+.interview-date strong {
+  font-size: 15px;
+  color: #e9e9ed;
+}
+
+.interview-date span {
+  color: #9caac0;
+  font-size: 10px;
+}
+
+.interview-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.interview-info strong {
+  font-size: 12px;
+  color: #e9e9ed;
+}
+
+.interview-info span {
+  font-size: 11px;
+  color: #92949e;
+}
+
+.interview-arrow {
+  color: #858791;
+}
+
+.interview-empty {
+  padding: 24px 20px;
+  color: #858791;
+  font-size: 12px;
+}
+
+/* ========================================
+   CALENDAR LAYOUT
+======================================== */
+
+.calendar-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(240px, 0.8fr);
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.calendar-panel,
+.calendar-side-panel {
+  background: #16171c;
+  border: 1px solid #292a30;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  gap: 12px;
+}
+
+.calendar-header h2 {
+  font-size: 16px;
+  margin: 0;
+}
+
+.calendar-navigation {
+  display: flex;
+  gap: 7px;
+}
+
+.calendar-navigation button {
+  min-width: 32px;
+  height: 32px;
+  padding: 0 9px;
+  background: #22242b;
+  border: 1px solid #353740;
+  border-radius: 5px;
+  color: #d0d1d7;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.calendar-navigation button:hover {
+  background: #30333c;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  padding: 0 12px;
+}
+
+.calendar-weekday {
+  padding: 12px 0;
+  text-align: center;
+  color: #777982;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.calendar-day {
+  min-height: 62px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid #292a30;
+  background: transparent;
+  color: #c5c6ce;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.calendar-day:hover {
+  background: #252730;
+}
+
+.calendar-day.empty-day {
+  border-color: #22232a;
+  cursor: default;
+  background: #14151a;
+}
+
+.calendar-day.today > span:first-child {
+  width: 25px;
+  height: 25px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #dce5f2;
+  color: #17191e;
+  font-weight: 700;
+}
+
+.calendar-day.selected {
+  background: #252a34;
+  outline: 1px solid #8499b8;
+  outline-offset: -1px;
+}
+
+.calendar-dot,
+.legend-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #a4d9bd;
+}
+
+.calendar-legend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 20px;
+  border-top: 1px solid #292a30;
+  color: #92949e;
+  font-size: 11px;
+}
+
+.calendar-side-panel .section-heading {
+  border-bottom: 1px solid #292a30;
+}
+
+/* ========================================
+   CALENDAR RESPONSIVENESS
+======================================== */
+
+@media (max-width: 800px) {
+  .calendar-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .calendar-day {
+    min-height: 48px;
+  }
+
+  .calendar-header {
+    padding: 15px;
+  }
+
+  .calendar-header h2 {
+    font-size: 14px;
+  }
+}
+
